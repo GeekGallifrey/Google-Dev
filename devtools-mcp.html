@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome DevTools MCP Server - Google DevFest Workshop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">DevFest Workshop</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="gdg-devfest.html">GDG & DevFest</a></li>
+                <li><a href="devtools-mcp.html" class="active">DevTools MCP</a></li>
+                <li><a href="about.html">关于我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title gradient-text">Chrome DevTools MCP Server</h1>
+            <p class="page-subtitle">连接开发者工具与 AI 的桥梁</p>
+        </div>
+    </section>
+
+    <!-- What is Chrome DevTools -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Chrome DevTools 简介</h2>
+            <p>
+                <strong>Chrome DevTools</strong> 是 Google Chrome 浏览器内置的一套强大的开发和调试工具。
+                它为 Web 开发者提供了深入了解网页运行机制的能力，帮助开发者构建更快、更可靠的 Web 应用。
+            </p>
+
+            <div class="info-grid" style="margin-top: 3rem;">
+                <div class="info-card card-blue">
+                    <div class="card-icon">🔍</div>
+                    <h3>元素检查</h3>
+                    <p>实时查看和编辑 HTML 和 CSS，精确定位和修复样式问题</p>
+                </div>
+                <div class="info-card card-red">
+                    <div class="card-icon">🐛</div>
+                    <h3>JavaScript 调试</h3>
+                    <p>设置断点、监控变量、追踪函数调用栈，快速定位代码问题</p>
+                </div>
+                <div class="info-card card-yellow">
+                    <div class="card-icon">⚡</div>
+                    <h3>性能分析</h3>
+                    <p>分析页面加载时间、运行时性能，优化用户体验</p>
+                </div>
+                <div class="info-card card-green">
+                    <div class="card-icon">🌐</div>
+                    <h3>网络监控</h3>
+                    <p>查看所有网络请求，分析加载时间和资源优化</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is MCP -->
+    <section class="content-section" style="background: linear-gradient(180deg, rgba(66, 133, 244, 0.05) 0%, rgba(234, 67, 53, 0.05) 100%); padding: 6rem 0;">
+        <div class="container">
+            <h2>什么是 Model Context Protocol (MCP)？</h2>
+            <p>
+                <strong>Model Context Protocol (MCP)</strong> 是一个开放标准，旨在为 AI 模型提供结构化的上下文信息。
+                MCP 允许不同的工具和服务以标准化的方式与 AI 模型交互，使 AI 能够更好地理解和操作各种数据源。
+            </p>
+
+            <div class="details-content" style="margin-top: 3rem;">
+                <div class="details-text">
+                    <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem;">MCP 的核心优势</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <strong>🔌 标准化接口</strong>
+                            <br>统一的协议让不同工具可以无缝集成
+                        </li>
+                        <li>
+                            <strong>🧠 增强 AI 能力</strong>
+                            <br>为 AI 提供丰富的上下文信息，提升理解和响应质量
+                        </li>
+                        <li>
+                            <strong>🔄 实时数据同步</strong>
+                            <br>AI 可以实时访问和操作外部数据源
+                        </li>
+                        <li>
+                            <strong>🛡️ 安全可控</strong>
+                            <br>明确的权限控制和数据访问边界
+                        </li>
+                    </ul>
+                </div>
+                <div class="details-image">
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="20" y="40" width="60" height="120" rx="10" fill="#4285f4" opacity="0.3"/>
+                                <rect x="70" y="60" width="60" height="100" rx="10" fill="#ea4335" opacity="0.3"/>
+                                <rect x="120" y="50" width="60" height="110" rx="10" fill="#fbbc04" opacity="0.3"/>
+                                <circle cx="100" cy="100" r="15" fill="#34a853"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chrome DevTools MCP Server -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Chrome DevTools MCP Server</h2>
+            <p>
+                <strong>Chrome DevTools MCP Server</strong> 将 Chrome 开发者工具的强大功能通过 MCP 协议暴露给 AI 模型。
+                这意味着 AI 助手可以直接与浏览器交互，执行各种开发任务，从而创造出全新的智能化开发体验。
+            </p>
+
+            <div class="info-grid" style="margin-top: 3rem;">
+                <div class="info-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>智能调试</h3>
+                    <p>AI 可以分析页面元素、检测错误、提供修复建议</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">📊</div>
+                    <h3>性能优化</h3>
+                    <p>自动分析性能瓶颈，给出优化方案</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🔍</div>
+                    <h3>元素检查</h3>
+                    <p>通过自然语言查询页面结构和样式</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">📝</div>
+                    <h3>代码生成</h3>
+                    <p>基于页面当前状态生成相应的代码</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>自动化测试</h3>
+                    <p>AI 驱动的端到端测试和验证</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">💡</div>
+                    <h3>最佳实践</h3>
+                    <p>实时检查代码质量和可访问性</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="content-section" style="background: linear-gradient(180deg, rgba(234, 67, 53, 0.05) 0%, rgba(251, 188, 4, 0.05) 100%); padding: 6rem 0;">
+        <div class="container">
+            <h2>实际应用场景</h2>
+
+            <div class="profile-card" style="margin-top: 3rem;">
+                <h3 style="font-size: 1.75rem; margin-bottom: 2rem;">场景一：快速问题诊断</h3>
+                <p>
+                    开发者："为什么这个按钮在移动设备上无法点击？"
+                </p>
+                <p style="background: rgba(66, 133, 244, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    AI 通过 DevTools MCP 检查元素，发现按钮被一个透明的遮罩层覆盖，
+                    并提供修复 CSS 的具体代码。
+                </p>
+            </div>
+
+            <div class="profile-card">
+                <h3 style="font-size: 1.75rem; margin-bottom: 2rem;">场景二：性能优化建议</h3>
+                <p>
+                    开发者："这个页面加载太慢了，如何优化？"
+                </p>
+                <p style="background: rgba(234, 67, 53, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    AI 分析网络请求和资源加载，发现未压缩的图片和未使用的 JavaScript，
+                    提供详细的优化方案和代码示例。
+                </p>
+            </div>
+
+            <div class="profile-card">
+                <h3 style="font-size: 1.75rem; margin-bottom: 2rem;">场景三：可访问性检查</h3>
+                <p>
+                    开发者："检查这个表单的可访问性问题"
+                </p>
+                <p style="background: rgba(251, 188, 4, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    AI 自动检测缺失的 ARIA 标签、对比度不足的文本、
+                    缺少标签的输入框等问题，并提供符合 WCAG 标准的修复方案。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="content-section">
+        <div class="container">
+            <h2>技术架构</h2>
+            
+            <div class="details-content" style="margin-top: 3rem;">
+                <div class="details-text">
+                    <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem;">工作原理</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <strong>1. 浏览器连接</strong>
+                            <br>MCP Server 通过 Chrome DevTools Protocol (CDP) 连接到浏览器
+                        </li>
+                        <li>
+                            <strong>2. 协议转换</strong>
+                            <br>将 DevTools 的功能转换为 MCP 标准的接口
+                        </li>
+                        <li>
+                            <strong>3. AI 交互</strong>
+                            <br>AI 模型通过 MCP 协议发送请求，获取页面信息
+                        </li>
+                        <li>
+                            <strong>4. 实时反馈</strong>
+                            <br>MCP Server 将结果返回给 AI，形成交互闭环
+                        </li>
+                    </ul>
+                </div>
+                <div class="details-image">
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <div class="tech-logo">🌐</div>
+                            <p>Chrome Browser</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">↔️</div>
+                            <p>CDP Protocol</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">🔌</div>
+                            <p>MCP Server</p>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">🤖</div>
+                            <p>AI Model</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="content-section" style="background: linear-gradient(180deg, rgba(66, 133, 244, 0.05) 0%, rgba(52, 168, 83, 0.05) 100%); padding: 6rem 0;">
+        <div class="container">
+            <h2>核心功能特性</h2>
+            
+            <div class="info-grid" style="margin-top: 3rem;">
+                <div class="info-card">
+                    <h3>页面快照</h3>
+                    <p>获取页面的完整 DOM 结构和样式信息</p>
+                </div>
+                <div class="info-card">
+                    <h3>元素定位</h3>
+                    <p>通过选择器精确定位页面元素</p>
+                </div>
+                <div class="info-card">
+                    <h3>控制台执行</h3>
+                    <p>在页面上下文中执行 JavaScript 代码</p>
+                </div>
+                <div class="info-card">
+                    <h3>网络分析</h3>
+                    <p>监控和分析所有网络请求</p>
+                </div>
+                <div class="info-card">
+                    <h3>性能指标</h3>
+                    <p>收集各种性能指标和用户体验数据</p>
+                </div>
+                <div class="info-card">
+                    <h3>截图功能</h3>
+                    <p>捕获页面或特定元素的截图</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Possibilities -->
+    <section class="content-section">
+        <div class="container">
+            <h2>未来展望</h2>
+            <p>
+                Chrome DevTools MCP Server 开启了 AI 辅助开发的新纪元。
+                随着技术的不断发展，我们可以期待：
+            </p>
+
+            <ul class="feature-list" style="margin-top: 2rem;">
+                <li>
+                    <strong>🎨 智能 UI 设计</strong>
+                    <br>AI 根据设计规范自动生成和优化界面
+                </li>
+                <li>
+                    <strong>🔒 自动安全审计</strong>
+                    <br>实时检测安全漏洞和隐私问题
+                </li>
+                <li>
+                    <strong>♿ 全面可访问性</strong>
+                    <br>自动确保 Web 应用符合无障碍标准
+                </li>
+                <li>
+                    <strong>📱 跨平台适配</strong>
+                    <br>AI 辅助实现响应式设计和多设备兼容
+                </li>
+                <li>
+                    <strong>🧪 智能测试生成</strong>
+                    <br>基于用户交互自动生成测试用例
+                </li>
+                <li>
+                    <strong>📈 持续性能监控</strong>
+                    <br>实时监控并优化生产环境性能</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="content-section" style="text-align: center; padding: 6rem 0; background: linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(234, 67, 53, 0.1));">
+        <div class="container">
+            <h2>开始探索 DevTools MCP</h2>
+            <p style="font-size: 1.25rem; margin-bottom: 2rem;">
+                加入我们，一起探索 AI 驱动的开发工具的无限可能
+            </p>
+            <div class="hero-buttons">
+                <a href="gdg-devfest.html" class="btn btn-primary">了解 DevFest</a>
+                <a href="about.html" class="btn btn-secondary">关于我</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DevFest Workshop</h3>
+                    <p>探索 Chrome DevTools MCP Server 的无限可能</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="gdg-devfest.html">GDG & DevFest</a></li>
+                        <li><a href="devtools-mcp.html">DevTools MCP</a></li>
+                        <li><a href="about.html">关于我</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <ul>
+                        <li>推特: @gallifreywho123</li>
+                        <li>即刻: Peter的出海笔记</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Peter. Made with ❤️ for Google DevFest</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
